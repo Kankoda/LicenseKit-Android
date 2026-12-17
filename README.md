@@ -22,7 +22,7 @@ LicenseKit can use caching to handle connectivity loss, and combine multiple sou
 ## Installation
 
 LicenseKit's release binaries are attached to the releases in this repository. Add an Ivy repository that points to the release downloads to your `settings.gradle.kts`:
-
+--tags
 ```kotlin
 dependencyResolutionManagement {
     repositories {
