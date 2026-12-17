@@ -34,7 +34,7 @@ android {
 }
 
 dependencies {
-    implementation("com.kankoda:licensekit:1.0.0")
+    implementation("com.kankoda:licensekit:0.1.0")
 
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.compose.material3:material3:1.4.0")

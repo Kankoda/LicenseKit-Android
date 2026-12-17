@@ -45,7 +45,7 @@ Then add LicenseKit to your app or library's `build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    implementation("com.kankoda:licensekit:1.0.0")
+    implementation("com.kankoda:licensekit:0.1.0")
 }
 ```
 
@@ -57,13 +57,13 @@ This package requires a license to be used. You can sign up for a free or paid l
 
 LicenseKit requires Android 7.0 (API 24) or later, Java 17, and Kotlin 2.3 or later. It's also available for [all major Apple platforms][Apple].
 
-The views and apps of the SDK use Jetpack Compose and Material 3, which are added to your app as dependencies of the SDK.
+The SDK views use Jetpack Compose and Material 3, which are added to your app as dependencies of the SDK.
 
 
 
 ## Getting Started
 
-You must first create a license engine with your LicenseKit license key, and a function that returns the license service that you want to use to manage your customer licenses:
+To use LicenseKit, first create a license engine with your LicenseKit license key, and provide a function that returns the license service that you want to use to manage your customer licenses:
 
 ```kotlin
 import com.kankoda.licensekit.License
@@ -81,6 +81,7 @@ val engine = LicenseEngine(
             License(licenseKey = "customer-license-key-2"),
         )
     )
+    // ...or any of the other service types below.
 }
 ```
 
@@ -92,7 +93,7 @@ You can then use the engine to get the license for a customer license key:
 val license = engine.getLicense("customer-license-key-1")
 ```
 
-This is also a suspending function, which throws a `LicenseError` if the license key or its license is invalid. The license is stored in the license store that you passed to the engine, if any.
+This is also a suspending function, which throws a `LicenseError` if the license key is invalid or has expired. The license is stored in the license store that you passed to the engine, if any.
 
 You can then validate the license wherever your product needs it:
 
@@ -156,7 +157,7 @@ val engine = LicenseEngine(licenseKey = "your-license-key") {
 }
 ```
 
-LicenseKit adds the `INTERNET` permission to your app, since it's needed to verify license keys with remote services.
+LicenseKit adds the `INTERNET` permission to your app, since it's needed to verify license keys over the network.
 
 
 
@@ -169,7 +170,9 @@ val generator = LicenseFileGenerator(privateKey = "your-private-key")
 val content = generator.generateEncryptedFileContent(license)
 ```
 
-Use `LicenseFileGenerator.generateUniqueEncryptionKey()` to generate a private key for your product. Save the content to a file, e.g. `MyProduct.license`, which your customers add to the `assets` folder of their app. You can then read the license with a license file service:
+Use `LicenseFileGenerator.generateUniqueEncryptionKey()` to generate a private key for your product. Save the content to a file, e.g. `MyProduct.license`, which your customers add to the `assets` folder of their app. 
+
+You can then read the license with a license file service, by passing in the same generator:
 
 ```kotlin
 val engine = LicenseEngine(licenseKey = "your-license-key") {
@@ -183,9 +186,6 @@ val license = engine.getLicense()
 ```
 
 License files are compatible with the Swift SDK. A file that is generated with a private key by one SDK can be read with the same key by the other.
-
-You can also add your own LicenseKit license to your product as a `LicenseKit.license` asset, if you have received a license file instead of a license key.
-
 
 
 ## Views
@@ -226,7 +226,7 @@ The [online documentation][Documentation] has a [getting-started guide][Getting-
 
 The `Demo` folder has a demo app, where you can validate your LicenseKit license key, fetch licenses from Gumroad, and parse encrypted license files with your own file generators. Open the folder in Android Studio to run it.
 
-The demo has no license keys of its own, so you need a LicenseKit license to use it. Your license must support the application ID of the demo, which is `com.licensekit.demo`. Change the `applicationId` in `Demo/build.gradle.kts` to an ID that your license supports.
+The demo has no license keys of its own, so you need a LicenseKit license to use it. Your license must support the application ID of the demo, which is `com.licensekit.demo`.
 
 
 
