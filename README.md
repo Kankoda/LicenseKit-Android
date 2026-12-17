@@ -224,7 +224,9 @@ The [online documentation][Documentation] has a [getting-started guide][Getting-
 
 ## Demo App
 
-The `Demo` folder has a demo app with a demo package, which show how an app and an SDK can use LicenseKit. Open the folder in Android Studio to run it.
+The `Demo` folder has a demo app, where you can validate your LicenseKit license key, fetch licenses from Gumroad, and parse encrypted license files with your own file generators. Open the folder in Android Studio to run it.
+
+The demo has no license keys of its own, so you need a LicenseKit license to use it. Your license must support the application ID of the demo, which is `com.licensekit.demo`. Change the `applicationId` in `Demo/build.gradle.kts` to an ID that your license supports.
 
 
 

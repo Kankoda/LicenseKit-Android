@@ -5,7 +5,6 @@ pluginManagement {
     }
     plugins {
         id("com.android.application") version "9.2.1"
-        id("com.android.library") version "9.2.1"
         kotlin("plugin.compose") version "2.3.21"
     }
 }
@@ -31,6 +30,3 @@ dependencyResolutionManagement {
         }
     }
 }
-
-// The demo package is a library that uses LicenseKit to protect its features with a license.
-include(":DemoPackage")

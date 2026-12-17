@@ -1,6 +1,5 @@
 plugins {
     id("com.android.application")
-    id("com.android.library") apply false
     kotlin("plugin.compose")
 }
 
@@ -11,7 +10,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        // The demo licenses only work for this application ID. Use your own licenses if you change it.
+        // Your LicenseKit license must support the application ID. Change it to an ID that your license supports.
         applicationId = "com.licensekit.demo"
         minSdk = 24
         targetSdk = 37
@@ -35,7 +34,6 @@ android {
 }
 
 dependencies {
-    implementation(project(":DemoPackage"))
     implementation("com.kankoda:licensekit:1.0.0")
 
     implementation("androidx.activity:activity-compose:1.13.0")
