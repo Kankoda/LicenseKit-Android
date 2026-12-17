@@ -1,5 +1,6 @@
 package com.licensekit.demo
 
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -38,7 +39,8 @@ fun HomeScreen(context: DemoContext, onLicenseClick: (License) -> Unit) {
         modifier = Modifier.fillMaxSize().imePadding(),
         topBar = { TopAppBar(title = { Text("LicenseKit demo") }) },
     ) { padding ->
-        Column(Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState())) {
+        // The column is focusable, to keep the text field from being focused and showing the keyboard on launch
+        Column(Modifier.padding(padding).fillMaxSize().focusable().verticalScroll(rememberScrollState())) {
             ListSection(
                 header = "Demo Package License",
                 footer = "This license is defined in the demo package. The app registers it on launch.",
